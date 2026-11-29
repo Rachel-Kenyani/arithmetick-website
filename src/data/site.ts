@@ -21,3 +21,6 @@ export const PLAY_STORE_LINK = `${PLAY_STORE_URL}&referrer=${encodeURIComponent(
  * Empty means analytics is off. It sets no cookies and keeps no personal data, so there is no consent banner.
  */
 export const CLOUDFLARE_ANALYTICS_TOKEN = "6e497d87cd4644d7b715df2e422ed457";
+
+/** The function the "Turn off reports" button sends to. It turns reports off only when its signed link checks out. */
+export const REPORTS_FUNCTION_URL = "https://flcjskfuxgyxoijwpuif.supabase.co/functions/v1/send-report";
