@@ -4,7 +4,8 @@ import { PLAY_STORE_LINK, SUPPORT_EMAIL } from "../data/site";
 /**
  * The official "Get it on Google Play" badge, linked to the store listing.
  * Google's badge rules: don't recolour, crop or add effects to the badge. The PNG includes its own clear space.
- * On iPhones and iPads the badge is swapped for "Not on iPhone yet" and a way to hear when it is.
+ * On iPhones and iPads the badge stays, since many families also have an Android phone or tablet. The large size adds
+ * "Not on iPhone yet" above it and a way to hear when it is; the small size (nav, sticky bar) has room only for the badge.
  */
 interface Props {
   /** md for heroes and bands, sm for the nav and the sticky bar. */
@@ -20,21 +21,21 @@ const width = Math.round((646 / 250) * height);
 const notifyHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Tell me when ArithmeTick is on iPhone")}&body=${encodeURIComponent("Please email me when ArithmeTick is available on iPhone.")}`;
 ---
 
+{
+  size === "md" && (
+    <p class:list={["play-ios", "play-ios-note", className]}>
+      <strong>Not on iPhone yet.</strong> ArithmeTick is on Android for now.
+    </p>
+  )
+}
 <a class:list={["play-badge", `play-badge-${size}`, className]} href={PLAY_STORE_LINK} rel="noopener" data-store="google-play">
   <img src="/images/google-play-badge.png" width={width} height={height} alt="Get it on Google Play" />
 </a>
 {
-  size === "sm" ? (
-    <a class:list={["play-ios", "btn", "btn-sun", "btn-sm", className]} href={notifyHref}>
-      iPhone: get notified
+  size === "md" && (
+    <a class:list={["play-ios", "btn", "btn-sun", className]} href={notifyHref}>
+      Get notified on iPhone
     </a>
-  ) : (
-    <div class:list={["play-ios", "play-ios-md", className]}>
-      <p>
-        <strong>Not on iPhone yet.</strong> ArithmeTick is on Android for now.
-      </p>
-      <a class="btn btn-sun" href={notifyHref}>Get notified</a>
-    </div>
   )
 }
 
@@ -72,18 +73,14 @@ const notifyHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Tell m
   .play-ios {
     display: none;
   }
-  .play-ios-md {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
-  }
-  .play-ios-md p {
-    margin: 0;
-  }
-  :global(.is-ios) .play-badge {
-    display: none;
-  }
   :global(.is-ios) .play-ios {
     display: inline-flex;
+  }
+  /* The note takes its own line above the badge in the button row. */
+  :global(.is-ios) .play-ios-note {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    margin: 0;
   }
 </style>
