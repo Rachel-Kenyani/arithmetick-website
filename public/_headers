@@ -20,3 +20,9 @@
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
+
+# The app's Turnstile page (see turnstile.js) loads Cloudflare's script and its challenge frame. Only this page allows them.
+/turnstile*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  X-Robots-Tag: noindex
