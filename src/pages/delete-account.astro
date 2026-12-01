@@ -5,6 +5,7 @@ const toc = [
   { id: "app", label: "Delete in the app" },
   { id: "email", label: "Delete by email" },
   { id: "what", label: "What is deleted" },
+  { id: "some-data", label: "Delete some data, keep the account" },
 ];
 ---
 
@@ -12,7 +13,7 @@ const toc = [
   title="Delete your account"
   description="How to delete an ArithmeTick account and everything in it, in the app or by email."
   intro="You can delete your ArithmeTick account and every child's progress at any time."
-  updated="19 November 2026"
+  updated="1 December 2026"
   toc={toc}
 >
   <h2 id="app">Delete in the app</h2>
@@ -33,6 +34,14 @@ const toc = [
     <li>Any weekly report summaries kept for email reports.</li>
   </ul>
   <p>Copies in our providers' backups are removed when those backups expire, usually within 30 days. Nothing is kept after that. Uninstalling the app also removes the children's information from the phone, but does not delete your account.</p>
+
+  <h2 id="some-data">Delete some data, keep the account</h2>
+  <p>You can delete parts of your ArithmeTick data without deleting the account:</p>
+  <ul>
+    <li><strong>Weekly report summaries:</strong> on the Grown-ups page, turn off <strong>Weekly reports</strong>, or use the "Turn off reports" link in any report email. The summaries kept for reports are deleted straight away.</li>
+    <li><strong>One child's name and progress, or problem reports you sent:</strong> email <a href={`mailto:${EMAIL}?subject=Delete%20some%20of%20my%20ArithmeTick%20data`}>{EMAIL}</a> from the email address you use for ArithmeTick, and say what to delete. We will delete it within 30 days and reply to confirm.</li>
+  </ul>
+  <p>Backup copies are removed when those backups expire, usually within 30 days.</p>
 </Doc>
 
 <style>
