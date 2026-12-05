@@ -74,16 +74,9 @@ const moveAndPlay = [
     <div class="pattern hero-pattern" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <ul class="facts" aria-label="At a glance">
-          <li>CBC Grades 1 to 3</li>
-          <li>Ages 6 to 9</li>
-          <li class="mint">Free during the beta</li>
-          <li class="lilac">Daily limit you set</li>
-        </ul>
+        <p class="facts">CBC Grades 1 to 3 <span aria-hidden="true">·</span> Free during the beta</p>
         <h1 class="display headline">
-          {"Turn screen time into maths confidence.".split(" ").map((w, i) => (
-            <span class="word"><span style={`--i:${i}`}>{w}</span></span>
-          ))}
+          Turn screen time into maths <span>confidence.</span>
         </h1>
         <p class="lede">
           Short maths games for Grades 1 to 3. Brijo the owl reads every instruction aloud, so children can play before
@@ -96,10 +89,6 @@ const moveAndPlay = [
             {hasTour ? "Watch the tour" : "See how it works"}
           </a>
         </div>
-        <p class="trust">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
-          <span>No ads, and we never sell your family's data. Progress is saved with your account, for your eyes only. <a href="/privacy">Privacy</a></span>
-        </p>
       </div>
       <div class="hero-art" aria-label="Screens from the ArithmeTick app">
         <figure class="tablet">
@@ -109,6 +98,10 @@ const moveAndPlay = [
           <img src="/images/app/map.webp" width="390" height="844" alt="The jungle map of Grade 2 levels" />
         </figure>
       </div>
+      <p class="trust">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span>No ads, and we never sell your family's data. Progress is saved with your account, for your eyes only. <a href="/privacy">Privacy</a></span>
+      </p>
     </div>
   </section>
 
@@ -219,7 +212,6 @@ const moveAndPlay = [
   </section>
 
   <section class="move">
-    <div class="pattern move-pattern" aria-hidden="true"></div>
     <div class="container">
       <div class="section-head">
         <p class="overline purple-text">Move & Play</p>
@@ -287,8 +279,6 @@ const moveAndPlay = [
   .hero {
     position: relative;
     overflow: clip;
-    /* Figma colour style "Landscape 3": a dark-to-clear layer over a purple-to-dark layer, so the
-       corners are dark and a lighter purple band runs across the middle. */
     background:
       linear-gradient(160deg, var(--purple-950) 0%, rgb(109 65 163 / 0) 80%),
       linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%);
@@ -304,82 +294,9 @@ const moveAndPlay = [
   .hero h1 {
     color: var(--white);
   }
-  /* Headline: each word slides up out of its own line, one after another, on load.
-     Only the words move, never their opacity, so the headline still paints straight away. */
-  .headline .word {
-    display: inline-block;
-    overflow: clip;
-    overflow-clip-margin: 0.1em;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-    vertical-align: top;
-  }
-  .headline .word > span {
-    display: inline-block;
-    white-space: pre;
-    animation: word-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 70ms + 100ms);
-  }
-  .headline .word:not(:last-child) > span::after {
-    content: " ";
-  }
-  @keyframes word-up {
-    from {
-      translate: 0 110%;
-      rotate: 4deg;
-    }
-  }
-  /* "confidence." ticks in like a counter settling: a quick overshoot, ArithmeTick's tick. */
-  .headline .word:last-child > span {
+  .headline span {
     color: var(--sun);
-    animation:
-      word-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
-      tick 0.5s steps(4) both;
-    animation-delay:
-      calc(var(--i) * 70ms + 100ms),
-      calc(var(--i) * 70ms + 650ms);
   }
-  @keyframes tick {
-    25% {
-      rotate: -6deg;
-    }
-    50% {
-      rotate: 4deg;
-    }
-    75% {
-      rotate: -2deg;
-    }
-    to {
-      rotate: 0deg;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .headline .word > span {
-      animation: none !important;
-    }
-  }
-  /* Hero phones drift apart and tilt as the page scrolls away: depth without a script. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      .hero-art .phone.front {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 0 90vh;
-      }
-      .hero-art .phone.front {
-        animation-name: drift-front;
-      }
-    }
-  }
-
-  /* The phone lifts a little faster than the tablet as the page scrolls: depth, no tilting. */
-  @keyframes drift-front {
-    to {
-      translate: 0 -60px;
-    }
-  }
-
 
   .hero .lede {
     color: #e4d6f7;
@@ -398,17 +315,41 @@ const moveAndPlay = [
   .hero .actions :global(.btn-outline img) {
     filter: brightness(0) invert(1);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero-art .phone.front {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+        animation-name: drift-front;
+      }
+    }
+  }
+  @keyframes drift-front {
+    to {
+      translate: 0 -60px;
+    }
+  }
   .hero-grid {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "copy art"
+      "trust art";
+    grid-template-rows: auto auto;
     gap: 40px;
     align-items: center;
   }
   .hero-copy {
+    grid-area: copy;
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+  .hero-art {
+    grid-area: art;
   }
   .actions {
     display: flex;
@@ -425,6 +366,8 @@ const moveAndPlay = [
     }
   }
   .trust {
+    grid-area: trust;
+    align-self: start;
     display: flex;
     align-items: flex-start;
     gap: var(--space-2);
@@ -441,31 +384,10 @@ const moveAndPlay = [
     color: var(--mint-100);
   }
   .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .facts li {
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: var(--white);
+    color: #e4d6f7;
     font-size: 14px;
-    font-weight: 600;
-  }
-  .facts li.mint {
-    background: var(--mint-100);
-    border-color: var(--mint-100);
-    color: var(--ink);
-  }
-  .facts li.lilac {
-    background: var(--purple-100);
-    border-color: var(--purple-100);
-    color: var(--purple-700);
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
   .hero-art {
     position: relative;
@@ -709,15 +631,10 @@ const moveAndPlay = [
   }
 
   .move {
-    position: relative;
-    overflow: clip;
-    background: var(--purple-50);
+    background: var(--white);
     padding: var(--section-y) 0;
-  }
-  .move-pattern {
-    position: absolute;
-    inset: 0;
-    opacity: 0.25;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
   .move .container {
     position: relative;
@@ -735,7 +652,7 @@ const moveAndPlay = [
     flex-direction: column;
     gap: 12px;
     padding: var(--space-8);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-md);
     border: 1px solid var(--line);
     background: var(--white);
     color: var(--muted);
@@ -755,37 +672,26 @@ const moveAndPlay = [
     font-size: 14px;
     font-weight: 700;
   }
-  .move-card.c0 .tag {
-    background: var(--mint-100);
-  }
-  .move-card.c1 {
-    background: var(--cream);
-    border-color: var(--sun-100);
-  }
-  .move-card.c1 .tag {
-    background: var(--sun-50);
-  }
-  .move-card.c1 .focus {
-    border-color: var(--sun-100);
-  }
-  .move-card.c2 .tag {
-    background: var(--purple-100);
-    color: var(--purple-700);
-  }
   .tag {
     align-self: flex-start;
-    padding: 2px 12px;
-    border-radius: 9999px;
-    background: var(--white);
-    font-size: 14px;
+    padding: 0;
+    color: var(--purple-600);
+    font-size: 12px;
     font-weight: 700;
-    color: var(--ink);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   @media (max-width: 900px) {
     .hero-grid,
     .row {
       grid-template-columns: 1fr;
+    }
+    .hero-grid {
+      grid-template-areas:
+        "copy"
+        "art"
+        "trust";
     }
     .row.reverse .copy {
       order: -1;
@@ -807,24 +713,27 @@ const moveAndPlay = [
     }
   }
   @media (max-width: 480px) {
+    .hero-copy {
+      gap: 18px;
+    }
     .phone {
       width: 180px;
     }
     .hero-art .phone {
-      width: 128px;
+      width: 112px;
     }
     .tablet {
-      left: 4%;
-      width: 230px;
+      left: 6%;
+      width: 200px;
       padding: 7px;
       border-radius: 22px;
     }
     .phone.front {
       right: 2%;
-      top: 120px;
+      top: 96px;
     }
     .hero-art {
-      height: 400px;
+      height: 344px;
     }
   }
 </style>

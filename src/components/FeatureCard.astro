@@ -28,17 +28,9 @@ const { icon, title, tone = "teal", note } = Astro.props;
     gap: var(--space-6);
     min-width: 0;
     padding: var(--space-8);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-md);
     border: 1px solid var(--line);
-    background: var(--mint-50);
-  }
-  .card.purple {
-    background: var(--purple-50);
-    border-color: var(--purple-100);
-  }
-  .card.sun {
-    background: var(--cream);
-    border-color: var(--sun-100);
+    background: var(--white);
   }
   .top {
     display: grid;
@@ -68,13 +60,6 @@ const { icon, title, tone = "teal", note } = Astro.props;
     color: var(--ink);
     font-size: 14px;
     font-weight: 700;
-  }
-  .purple .note {
-    border-color: var(--purple-100);
-    color: var(--purple-700);
-  }
-  .sun .note {
-    border-color: var(--sun-100);
   }
   @media (max-width: 600px) {
     .card {
