@@ -10,7 +10,7 @@ import Faq from "../components/Faq.astro";
 import TryLevel from "../components/TryLevel.astro";
 import SkillBand from "../components/SkillBand.astro";
 import levels from "../data/levels.json";
-import { PLAY_STORE_URL, ANDROID_PACKAGE } from "../data/site";
+import { INSTALL_URL, ANDROID_PACKAGE } from "../data/site";
 
 const F = "/images/figma/";
 /** Counted from the level data, so they stay right when levels change. */
@@ -28,7 +28,7 @@ const schema = [
     operatingSystem: "Android",
     applicationCategory: "EducationalApplication",
     identifier: ANDROID_PACKAGE,
-    installUrl: PLAY_STORE_URL,
+    installUrl: INSTALL_URL,
     description: "Maths games for Grades 1 to 3. Brijo the owl reads every instruction aloud, so children can play before they can read.",
     screenshot: ["/images/app/map.jpg", "/images/app/level.jpg", "/images/app/badges.jpg"].map((p) => new URL(p, Astro.site).href),
     offers: { "@type": "Offer", price: "0", priceCurrency: "KES" },
@@ -237,7 +237,7 @@ const moveAndPlay = [
 
   <CtaBand
     title="Give your child the gift of maths confidence."
-    text="ArithmeTick is free during the beta. Install it from Google Play and try it with your family tonight."
+    text="ArithmeTick is free during the beta. Join the beta and try it with your family tonight."
   />
 </Base>
 

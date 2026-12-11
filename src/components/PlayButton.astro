@@ -1,5 +1,5 @@
 ---
-import { PLAY_STORE_LINK, SUPPORT_EMAIL } from "../data/site";
+import { BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "../data/site";
 
 /**
  * The official "Get it on Google Play" badge, linked to the store listing.
@@ -28,9 +28,18 @@ const notifyHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Tell m
     </p>
   )
 }
-<a class:list={["play-badge", `play-badge-${size}`, className]} href={PLAY_STORE_LINK} rel="noopener" data-store="google-play">
-  <img src="/images/google-play-badge.png" width={width} height={height} alt="Get it on Google Play" />
-</a>
+{
+  /* During closed testing the store listing is hidden, and Google's badge may only link to a live listing. */
+  BETA_MODE ? (
+    <a class:list={["play-badge", "beta-btn", "btn", "btn-primary", `beta-btn-${size}`, className]} href="/beta" data-store="beta">
+      Join the beta
+    </a>
+  ) : (
+    <a class:list={["play-badge", `play-badge-${size}`, className]} href={PLAY_STORE_LINK} rel="noopener" data-store="google-play">
+      <img src="/images/google-play-badge.png" width={width} height={height} alt="Get it on Google Play" />
+    </a>
+  )
+}
 {
   size === "md" && (
     <a class:list={["play-ios", "btn", "btn-sun", className]} href={notifyHref}>
@@ -69,6 +78,13 @@ const notifyHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Tell m
     display: block;
     height: auto;
     max-width: 100%;
+  }
+  .beta-btn {
+    margin: 0;
+  }
+  .beta-btn-sm {
+    min-height: 44px;
+    padding-inline: 18px;
   }
   .play-ios {
     display: none;

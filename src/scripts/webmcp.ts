@@ -4,7 +4,7 @@
  */
 import levels from "../data/levels.json";
 import { FAQ } from "../data/faq";
-import { PLAY_STORE_URL, SUPPORT_EMAIL } from "../data/site";
+import { BETA_MODE, INSTALL_URL, SUPPORT_EMAIL } from "../data/site";
 
 interface Tool {
   name: string;
@@ -32,7 +32,7 @@ const tools: Tool[] = [
         summary: "Maths games for Grades 1 to 3 (ages 6 to 9). Brijo the owl reads every instruction aloud.",
         platform: "Android",
         price: "Free during the beta, no ads",
-        installUrl: PLAY_STORE_URL,
+        installUrl: INSTALL_URL,
         support: SUPPORT_EMAIL,
         faq: FAQ,
       }),
@@ -53,11 +53,13 @@ const tools: Tool[] = [
   },
   {
     name: "open_install_page",
-    description: "Open the ArithmeTick page on Google Play so the person can install the app.",
+    description: BETA_MODE
+      ? "Open the ArithmeTick beta page, which explains how to join the closed test and install the app."
+      : "Open the ArithmeTick page on Google Play so the person can install the app.",
     inputSchema: { type: "object", properties: {} },
     execute: async () => {
-      window.open(PLAY_STORE_URL, "_blank", "noopener");
-      return text(`Opened ${PLAY_STORE_URL}`);
+      window.open(INSTALL_URL, "_blank", "noopener");
+      return text(`Opened ${INSTALL_URL}`);
     },
   },
 ];

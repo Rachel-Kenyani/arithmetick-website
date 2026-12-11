@@ -20,7 +20,7 @@ export const FAQ: { question: string; answer: string }[] = [
   },
   {
     question: "Which phones does it work on?",
-    answer: "Android phones, through Google Play. There is no iPhone version yet.",
+    answer: "Android phones, through Google Play. During the closed beta you need a Google account on the phone: send us its email on the beta page and we will add you. There is no iPhone version yet.",
   },
   {
     question: "How long should my child play?",
