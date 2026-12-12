@@ -377,5 +377,19 @@ const levelCount = levels.reduce((sum, g) => sum + g.levels.length, 0);
     .feathers {
       gap: var(--space-2);
     }
+    /* On phones the win message is much taller than the feathers (its buttons stack),
+       so reserving its space left a big empty gap around them. Only lay it out once shown. */
+    .done[hidden] {
+      display: none;
+    }
+    .done {
+      padding: var(--space-4);
+    }
+    .done .done-title {
+      font-size: 20px;
+    }
+    .done-actions {
+      gap: var(--space-3);
+    }
   }
 </style>
