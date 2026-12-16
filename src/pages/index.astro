@@ -372,7 +372,7 @@ const moveAndPlay = [
     align-items: flex-start;
     gap: var(--space-2);
     color: var(--white);
-    font-size: 15px;
+    font-size: 1rem;
     font-weight: 600;
   }
   .trust a {
@@ -384,8 +384,8 @@ const moveAndPlay = [
     color: var(--mint-100);
   }
   .facts {
-    color: #e4d6f7;
-    font-size: 14px;
+    color: var(--lilac);
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.02em;
   }
@@ -501,12 +501,12 @@ const moveAndPlay = [
   }
   .stats dt {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .stats dd {
     margin: 0;
     color: var(--teal-700);
-    font-size: clamp(36px, 4vw, 48px);
+    font-size: clamp(2.25rem, calc(4vw * var(--text-scale)), 3rem);
     font-weight: 800;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -557,7 +557,7 @@ const moveAndPlay = [
   @media (max-width: 480px) {
     .animal-row {
       gap: var(--space-2);
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
   }
   .label {
@@ -584,7 +584,7 @@ const moveAndPlay = [
     gap: var(--space-4);
     align-items: flex-start;
     color: var(--muted);
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .ticks strong {
     color: var(--ink);
@@ -656,7 +656,7 @@ const moveAndPlay = [
     border: 1px solid var(--line);
     background: var(--white);
     color: var(--muted);
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .move-card p:not(.focus) {
     flex: 1;
@@ -669,14 +669,14 @@ const moveAndPlay = [
     padding-top: var(--space-4);
     border-top: 1px solid var(--line);
     color: var(--ink);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .tag {
     align-self: flex-start;
     padding: 0;
     color: var(--purple-600);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;

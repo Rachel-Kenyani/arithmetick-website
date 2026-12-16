@@ -126,7 +126,7 @@ const skills = [
         <h2 class="heading-lg">Every level, grade by grade</h2>
         <p class="lede">Choose a grade to see its levels. Move & Play activities happen away from the screen, with a grown-up.</p>
       </div>
-      <div class="tabs">
+      <div class="tabs" role="radiogroup" aria-label="Grade">
         {
           levels.map((g, i) => (
             <input type="radio" name="grade" id={`g${g.grade}`} checked={i === 0} class="visually-hidden" />
@@ -304,7 +304,7 @@ const skills = [
   }
   .step-n {
     color: var(--teal-700);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -329,7 +329,7 @@ const skills = [
     overflow: clip;
   }
   .tab-row label {
-    padding: 16px;
+    padding: 16px 8px;
     text-align: center;
     font-weight: 700;
     color: var(--teal-700);
@@ -346,7 +346,7 @@ const skills = [
   #g1:focus-visible ~ .tab-row label[for="g1"],
   #g2:focus-visible ~ .tab-row label[for="g2"],
   #g3:focus-visible ~ .tab-row label[for="g3"] {
-    outline: 3px solid var(--purple-500);
+    outline: 3px solid var(--focus);
     outline-offset: -3px;
   }
   .panel {
@@ -362,7 +362,7 @@ const skills = [
     display: block;
   }
   .grade-name {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--teal-700);
     margin-bottom: 16px;
@@ -372,7 +372,7 @@ const skills = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 12px;
   }
   .level-list li {
@@ -404,11 +404,11 @@ const skills = [
     display: flex;
     flex-direction: column;
     min-width: 0;
-    font-size: 15px;
+    font-size: 1rem;
     color: var(--muted);
   }
   .what strong {
-    font-size: 17px;
+    font-size: 1.0625rem;
     color: var(--text);
   }
   .skills {
@@ -452,11 +452,11 @@ const skills = [
     grid-template-columns: 56px minmax(0, 1fr);
     gap: var(--space-4);
     padding: var(--space-6) 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-top: 1px solid var(--line-on-dark);
   }
   .skill-n {
     color: var(--sun);
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 800;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -470,7 +470,7 @@ const skills = [
   }
   .skill-body > p {
     color: var(--mint-100);
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .skill-body > p.skill-meta {
     display: flex;
@@ -479,7 +479,7 @@ const skills = [
     gap: var(--space-2) var(--space-3);
     margin-top: var(--space-1);
     color: var(--white);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .eq {
@@ -569,12 +569,13 @@ const skills = [
       min-height: 70vh;
       align-content: center;
     }
-    .story .step-copy {
-      opacity: 0.3;
-      transition: opacity 0.4s ease;
+    /* The other steps are quieter, not faded, so they stay easy to read. */
+    .story .step-copy .heading-sm {
+      color: var(--muted);
+      transition: color 0.4s ease;
     }
-    .story .step.active .step-copy {
-      opacity: 1;
+    .story .step.active .step-copy .heading-sm {
+      color: var(--ink);
     }
     .story .step .shot {
       display: none;
@@ -584,7 +585,7 @@ const skills = [
       max-width: 440px;
     }
     .story .step-copy .heading-sm {
-      font-size: clamp(28px, 3vw, 40px);
+      font-size: clamp(1.75rem, calc(3vw * var(--text-scale)), 2.5rem);
     }
   }
   /* The map's dotted trail joins the three steps: a faint trail, a teal one that fills in as you
@@ -634,7 +635,7 @@ const skills = [
       border-radius: 50%;
       background: var(--white);
       color: var(--muted);
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: 800;
       transition:
         background-color 0.3s ease,

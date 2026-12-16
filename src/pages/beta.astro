@@ -140,7 +140,7 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
   }
   .tag {
     color: var(--purple-600);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -170,6 +170,10 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
   .card h2 {
     color: var(--teal-700);
   }
+  .card > * {
+    min-width: 0;
+    max-width: 100%;
+  }
   .card .btn {
     align-self: flex-start;
   }
@@ -182,6 +186,7 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
   .join {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .join label {
@@ -191,14 +196,10 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
   .join input {
     min-height: 48px;
     padding: 0 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-line);
     border-radius: var(--radius-md);
     font: inherit;
-    font-size: 17px;
-  }
-  .join input:focus-visible {
-    outline: 3px solid var(--teal-700);
-    outline-offset: 2px;
+    font-size: 1.0625rem;
   }
   .hp {
     position: absolute;
@@ -218,11 +219,11 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
     color: var(--teal-700);
   }
   .status[data-kind="error"] {
-    color: #b3261e;
+    color: var(--danger);
   }
   .note {
     margin: 0;
-    font-size: 15px;
+    font-size: 1rem;
     color: var(--muted);
   }
   .num {

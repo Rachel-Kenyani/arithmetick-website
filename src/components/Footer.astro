@@ -48,6 +48,7 @@ const columns = [
   .footer {
     background: var(--outline);
     color: var(--white);
+    --focus: var(--sun);
     padding: 40px 0 calc(32px + env(safe-area-inset-bottom, 0px));
   }
   .grid {
@@ -65,13 +66,13 @@ const columns = [
     height: auto;
   }
   .brand p {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
     max-width: 22ch;
   }
   h2 {
     color: var(--white);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0;
     margin-bottom: 14px;
@@ -85,7 +86,7 @@ const columns = [
   }
   .col a {
     color: var(--white);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
   }
@@ -104,8 +105,8 @@ const columns = [
     gap: 4px 24px;
     margin-top: 32px;
     padding-top: 13px;
-    border-top: 1px solid rgba(136, 77, 207, 0.5);
-    font-size: 12px;
+    border-top: 1px solid var(--line-on-dark);
+    font-size: 0.875rem;
   }
   @media (max-width: 760px) {
     .grid {

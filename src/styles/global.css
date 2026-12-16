@@ -93,6 +93,16 @@
 
   --pad-x: 80px;
   --max: 1040px;
+  --lilac: #e4d6f7; /* text on the dark purple heroes */
+  --muted-on-dark: rgb(255 255 255 / 0.75);
+  --line-on-dark: rgb(255 255 255 / 0.18);
+  --control-line: #6f7f7c; /* edges of form fields and switches, at least 3:1 on white */
+
+  /* Focus ring. Dark sections switch it to a light colour, so it always stands out. */
+  --focus: var(--purple-500);
+
+  /* Raised by the Text size setting (display-settings.css) */
+  --text-scale: 1;
   color-scheme: light;
 }
 
@@ -112,15 +122,15 @@ html {
     scroll-behavior: auto;
   }
 }
-
 body {
   margin: 0;
   background: var(--white);
   color: var(--text);
   font-family: var(--font);
   font-weight: 400;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   /* Short pages (reports, 404) still fill the screen, so the footer sits at the bottom instead of mid-screen. */
   display: flex;
@@ -141,13 +151,19 @@ video {
 a {
   color: var(--teal-700);
 }
+/* Email addresses are one long word; let them wrap on narrow screens. */
+a[href^="mailto:"]:not(.btn) {
+  overflow-wrap: anywhere;
+}
 
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
 summary:focus-visible,
 label:focus-visible,
-video:focus-visible {
-  outline: 3px solid var(--purple-500);
+video:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -188,37 +204,37 @@ p {
     --section-y: var(--space-12);
   }
   body {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 }
 
 /* Type scale */
 .display {
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: clamp(2.125rem, calc(5vw * var(--text-scale)), 3.25rem);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 .heading-lg {
-  font-size: clamp(26px, 3.4vw, 36px);
+  font-size: clamp(1.625rem, calc(3.4vw * var(--text-scale)), 2.25rem);
   font-weight: 800;
 }
 .heading-sm {
-  font-size: clamp(20px, 2.2vw, 22px);
+  font-size: clamp(1.25rem, calc(2.2vw * var(--text-scale)), 1.375rem);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .lede {
-  font-size: clamp(18px, 2vw, 21px);
+  font-size: clamp(1.125rem, calc(2vw * var(--text-scale)), 1.3125rem);
   font-weight: 400;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 .body-xl {
-  font-size: clamp(17px, 1.8vw, 18px);
+  font-size: clamp(1.0625rem, calc(1.8vw * var(--text-scale)), 1.125rem);
   color: var(--muted);
 }
 .overline {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -301,7 +317,7 @@ p {
   padding: 2px 12px;
   border-radius: var(--radius-pill);
   background: var(--white);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink);
 }
