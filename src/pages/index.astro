@@ -153,9 +153,9 @@ const moveAndPlay = [
           <h2 class="heading-lg">A learning adventure they actually ask to play</h2>
           <p class="lede">Stories set in a Kenyan home and market turn numbers into things children can see and touch.</p>
           <ul class="ticks">
-            <li><span class="tick teal"><img src={F + "route.svg"} width="22" height="22" alt="" /></span><span><strong>A jungle map of short levels.</strong> One small step at a time, so every session ends with a win.</span></li>
-            <li><span class="tick purple"><img src={F + "award.svg"} width="22" height="22" alt="" /></span><span><strong>Stars, badges and a family goal.</strong> Children win them alone and celebrate them together.</span></li>
-            <li><span class="tick sun"><img src={F + "calculator.svg"} width="22" height="22" alt="" /></span><span><strong>Real things to count.</strong> Bottle tops, mangoes, seeds and chapati make numbers concrete.</span></li>
+            <li><span class="tick teal"><span class="icon-stencil" style={`--icon:url(${F}route.svg)`} /></span><span><strong>A jungle map of short levels.</strong> One small step at a time, so every session ends with a win.</span></li>
+            <li><span class="tick purple"><span class="icon-stencil" style={`--icon:url(${F}award.svg)`} /></span><span><strong>Stars, badges and a family goal.</strong> Children win them alone and celebrate them together.</span></li>
+            <li><span class="tick sun"><span class="icon-stencil" style={`--icon:url(${F}calculator.svg)`} /></span><span><strong>Real things to count.</strong> Bottle tops, mangoes, seeds and chapati make numbers concrete.</span></li>
           </ul>
           <dl class="stats">
             {
@@ -196,9 +196,9 @@ const moveAndPlay = [
           <h2 class="heading-lg">Stay connected without hovering</h2>
           <p class="lede">See where your child is growing without sitting over their shoulder.</p>
           <ul class="ticks">
-            <li><span class="tick purple"><img src={F + "user-plus.svg"} width="22" height="22" alt="" /></span><span><strong>A profile for each child.</strong> Up to 4 children, each with their own map and stars.</span></li>
-            <li><span class="tick teal"><img src={F + "chart-purple.svg"} width="22" height="22" alt="" /></span><span><strong>A weekly email, if you want it.</strong> What they're strong at, and one game to try at home.</span></li>
-            <li><span class="tick sun"><img src={F + "graduation.svg"} width="22" height="22" alt="" /></span><span><strong>Settings behind a 2-second hold.</strong> Small fingers can't change them by accident.</span></li>
+            <li><span class="tick purple"><span class="icon-stencil" style={`--icon:url(${F}user-plus.svg)`} /></span><span><strong>A profile for each child.</strong> Up to 4 children, each with their own map and stars.</span></li>
+            <li><span class="tick teal"><span class="icon-stencil" style={`--icon:url(${F}chart-purple.svg)`} /></span><span><strong>A weekly email, if you want it.</strong> What they're strong at, and one game to try at home.</span></li>
+            <li><span class="tick sun"><span class="icon-stencil" style={`--icon:url(${F}graduation.svg)`} /></span><span><strong>Settings behind a 2-second hold.</strong> Small fingers can't change them by accident.</span></li>
           </ul>
         </div>
         <div class="mock parents-mock">
@@ -590,12 +590,19 @@ const moveAndPlay = [
     height: 40px;
     border-radius: var(--radius-sm);
     background: var(--mint-100);
+    color: var(--teal-700);
   }
   .tick.purple {
     background: var(--purple-100);
+    color: var(--purple-600);
   }
   .tick.sun {
     background: var(--sun-50);
+    color: var(--sun-800);
+  }
+  .tick .icon-stencil {
+    width: 22px;
+    height: 22px;
   }
   .mock {
     position: relative;

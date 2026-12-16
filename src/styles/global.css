@@ -44,6 +44,7 @@
   --danger: #b3261e;
   --sun: #ffd54a; /* reward: the main call to action, stars */
   --sun-edge: #c99a1c;
+  --sun-800: #856000; /* dark yellow for icons on the pale sun tint */
   --yellow-soft: #ffe58a;
   --mint-50: #ebf9f7;
   --mint-100: #c9efe9;
@@ -378,4 +379,12 @@ html[data-motion="on"] .reveal-wait.revealed:nth-child(3) {
     scale: none;
     filter: none;
   }
+}
+
+/* An icon file used as a stencil, so it takes the text colour around it. Set --icon to the file's url(). */
+.icon-stencil {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
