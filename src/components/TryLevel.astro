@@ -377,7 +377,11 @@ const levelCount = levels.reduce((sum, g) => sum + g.levels.length, 0);
       font-size: 1.25rem;
     }
     .done-actions {
+      width: 100%;
       gap: var(--space-3);
+    }
+    .done-actions :global(.btn) {
+      flex: 1 1 100%;
     }
   }
 </style>
