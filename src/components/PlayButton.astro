@@ -95,4 +95,10 @@ const notifyHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Tell m
     width: 100%;
     margin: 0;
   }
+  /* On iPhones the extra button makes the row wrap unevenly, so stack them all at full width. */
+  @media (max-width: 480px) {
+    :global(.is-ios) :is(.beta-btn:not(.btn-sm), .play-ios.btn) {
+      width: 100%;
+    }
+  }
 </style>

@@ -269,6 +269,14 @@ const skills = [
     justify-content: center;
     gap: 12px;
   }
+  @media (max-width: 480px) {
+    .actions {
+      width: 100%;
+    }
+    .actions :global(.btn) {
+      flex: 1 1 100%;
+    }
+  }
   .steps {
     position: relative;
     margin: var(--space-12) 0 0;
