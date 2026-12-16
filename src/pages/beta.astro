@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "../data/site";
+import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL, TURNSTILE_SITE_KEY } from "../data/site";
 
 /**
  * How to join the closed test on Google Play. Visitors send us the Google account email from their phone;
  * we add it to the tester list in Play Console and reply with the install link.
  * The form sends the address to the beta-signup function, which saves it and emails our inbox.
+ * Turnstile loads when someone starts using the form, and stays invisible unless Cloudflare is unsure about the visitor.
  */
 ---
 
@@ -40,13 +41,14 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
           <li class="card">
             <p class="num" aria-hidden="true">2</p>
             <h2 class="heading-lg">Ask to join</h2>
-            <form class="join" id="join-form" data-endpoint={BETA_FUNCTION_URL} novalidate>
+            <form class="join" id="join-form" data-endpoint={BETA_FUNCTION_URL} data-sitekey={TURNSTILE_SITE_KEY} data-support={SUPPORT_EMAIL} novalidate>
               <label for="join-email">Google account email used on your phone</label>
               <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required />
               <div class="hp" aria-hidden="true">
                 <label for="join-website">Leave this empty</label>
                 <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
+              <div id="join-check"></div>
               <button class="btn btn-primary" type="submit">Send my request</button>
               <p class="status" id="join-status" role="status" aria-live="polite"></p>
               <p class="note">We use your address only to add you to the beta and email you the install link. See our <a href="/privacy#beta">Privacy Policy</a>.</p>
@@ -68,9 +70,33 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
 </Base>
 
 <script>
+  type Turnstile = {
+    render: (container: HTMLElement, options: Record<string, unknown>) => string;
+    reset: (widgetId: string) => void;
+  };
+
+  const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  /** How long a submit waits for Turnstile before sending without it; the server then decides. */
+  const TOKEN_WAIT_MS = 8000;
+  /** Turnstile's normal box needs this much room; narrower phones get its compact box. */
+  const WIDE_CHECK_PX = 300;
+  const ERRORS: Record<string, string> = {
+    too_fast: "That was very quick! Please wait a few seconds and send it again.",
+    bot_check_failed: "We couldn't confirm you're not a bot. If you see a box to tick, tick it, then try again.",
+    invalid_email: "Please check the email address and try again.",
+    too_many: "You've sent a few requests in a short time. Please wait about 10 minutes and try again.",
+  };
+
+  const openedAt = performance.now();
   const form = document.getElementById("join-form") as HTMLFormElement | null;
   const status = document.getElementById("join-status");
   const emailInput = document.getElementById("join-email") as HTMLInputElement | null;
+  const check = document.getElementById("join-check");
+
+  let token = "";
+  let widgetId = "";
+  let started = false;
+  let onToken: (() => void) | null = null;
 
   const show = (message: string, kind: "ok" | "error" | "") => {
     if (status) {
@@ -78,6 +104,74 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
       status.dataset.kind = kind;
     }
   };
+
+  /** Shows an error with our email address, so there is always another way to ask. */
+  const showSendError = (message: string) => {
+    show(`${message} Or email us at `, "error");
+    const support = form?.dataset.support;
+    if (status && support) {
+      const link = document.createElement("a");
+      link.href = `mailto:${support}`;
+      link.textContent = support;
+      status.append(link, ".");
+    }
+  };
+
+  const startTurnstile = () => {
+    if (started || !check || !form?.dataset.sitekey) {
+      return;
+    }
+    started = true;
+    const script = document.createElement("script");
+    script.src = TURNSTILE_SCRIPT;
+    script.async = true;
+    script.onload = () => {
+      const turnstile = (window as unknown as { turnstile?: Turnstile }).turnstile;
+      if (!turnstile) {
+        return;
+      }
+      widgetId = turnstile.render(check, {
+        sitekey: form.dataset.sitekey,
+        appearance: "interaction-only",
+        size: form.clientWidth < WIDE_CHECK_PX ? "compact" : "flexible",
+        callback: (value: string) => {
+          token = value;
+          onToken?.();
+        },
+        "expired-callback": () => {
+          token = "";
+        },
+      });
+    };
+    script.onerror = () => {
+      started = false;
+      script.remove();
+      onToken?.();
+    };
+    document.head.append(script);
+  };
+
+  const waitForToken = async () => {
+    startTurnstile();
+    if (!token) {
+      await new Promise<void>((resolve) => {
+        onToken = resolve;
+        setTimeout(resolve, TOKEN_WAIT_MS);
+      });
+      onToken = null;
+    }
+    return token;
+  };
+
+  /** Each token works once, so every send needs a fresh one. */
+  const resetTurnstile = () => {
+    token = "";
+    if (widgetId) {
+      (window as unknown as { turnstile?: Turnstile }).turnstile?.reset(widgetId);
+    }
+  };
+
+  form?.addEventListener("focusin", startTurnstile, { once: true });
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -95,22 +189,30 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
     button?.setAttribute("disabled", "");
     show("Sending…", "");
     try {
+      const elapsedMs = Math.round(performance.now() - openedAt);
+      const turnstile = await waitForToken();
       const res = await fetch(form.dataset.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: emailInput.value.trim(),
           website: (form.elements.namedItem("website") as HTMLInputElement).value,
+          elapsedMs,
+          turnstile,
         }),
       });
-      if (!res.ok) {
-        throw new Error(String(res.status));
+      if (res.ok) {
+        form.reset();
+        show("Thanks! We've got your request. We'll email you the install link once you're added.", "ok");
+      } else {
+        const result = (await res.json().catch(() => ({}))) as { error?: unknown };
+        const code = res.status === 429 ? "too_many" : String(result.error);
+        showSendError(ERRORS[code] ?? "That didn't send. Please try again.");
       }
-      form.reset();
-      show("Thanks! We've got your request. We'll email you the install link once you're added.", "ok");
     } catch {
-      show("That didn't send. Check your connection and try again.", "error");
+      showSendError("That didn't send. Check your connection and try again.");
     } finally {
+      resetTurnstile();
       button?.removeAttribute("disabled");
     }
   });
@@ -207,6 +309,9 @@ import { BETA_FUNCTION_URL, BETA_MODE, PLAY_STORE_LINK, SUPPORT_EMAIL } from "..
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  #join-check:empty {
+    display: none;
   }
   .status:empty {
     display: none;
