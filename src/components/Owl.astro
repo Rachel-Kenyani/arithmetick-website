@@ -42,16 +42,20 @@ const feet = [37.6, 45.76, 53.93, 67.92, 76.08, 84.25];
 </div>
 
 <script>
+  import { motionOn } from "../scripts/display";
+
   /* Brijo reacts: when the mouse comes near, she stops looking around and turns to watch it.
-     A tap or click makes her hop. Off for people who reduce motion. */
+     A tap or click makes her hop. Off while motion is off. */
   const owls = [...document.querySelectorAll<HTMLElement>(".owl")];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (owls.length && !reduceMotion) {
+  if (owls.length) {
     const RANGE = 420;
     let idleTimer: number | undefined;
     window.addEventListener(
       "pointermove",
       (event) => {
+        if (!motionOn()) {
+          return;
+        }
         for (const owl of owls) {
           const head = owl.querySelector<HTMLElement>(".head");
           if (!head) {
@@ -75,6 +79,9 @@ const feet = [37.6, 45.76, 53.93, 67.92, 76.08, 84.25];
     );
     for (const owl of owls) {
       owl.addEventListener("click", () => {
+        if (!motionOn()) {
+          return;
+        }
         owl.classList.remove("hop");
         void owl.offsetWidth;
         owl.classList.add("hop");
@@ -136,7 +143,7 @@ const feet = [37.6, 45.76, 53.93, 67.92, 76.08, 84.25];
       transform: rotate(12deg);
     }
   }
-  .watching .head {
+  :global(html[data-motion="on"]) .watching .head {
     animation: none;
     transform: rotate(var(--look, 0deg));
     transition: transform 0.25s ease-out;
@@ -153,11 +160,6 @@ const feet = [37.6, 45.76, 53.93, 67.92, 76.08, 84.25];
     }
     70% {
       translate: 0 -5px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .head {
-      animation: none;
     }
   }
   .foot {

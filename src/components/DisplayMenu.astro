@@ -1,0 +1,372 @@
+---
+/**
+ * The Accessibility settings button in the nav and the small panel it opens.
+ * The controls only report what is in effect and pass on choices; display-settings.js does the rest.
+ */
+const sizes = [
+  { value: "default", mark: "A", name: "default" },
+  { value: "large", mark: "A+", name: "large" },
+  { value: "larger", mark: "A++", name: "larger" },
+];
+/** Each switch sets one setting to `on` or `off`. */
+const switches = [
+  { setting: "contrast", on: "high", off: "default", label: "High contrast", text: "Stronger text colours, no background patterns." },
+  { setting: "font", on: "readable", off: "default", label: "Readable text", text: "More space between letters, words and lines." },
+  { setting: "links", on: "underline", off: "default", label: "Underline links", text: "Make every link easy to spot." },
+  { setting: "motion", on: "off", off: "on", label: "Stop animations", text: "Keep everything on the page still." },
+  { setting: "cursor", on: "standard", off: "custom", label: "Standard cursor", text: "Use your normal pointer, with no circle." },
+];
+---
+
+<div class="display-menu">
+  <button type="button" class="toggle" aria-label="Accessibility settings" aria-expanded="false" aria-controls="display-panel">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5"></circle>
+      <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none"></circle>
+      <path d="M7 9.6l5 1.2 5-1.2M12 10.8v3.4l-2.6 4.2M12 14.2l2.6 4.2"></path>
+    </svg>
+  </button>
+
+  <div class="panel" id="display-panel" role="region" aria-labelledby="display-title" hidden>
+    <div class="head">
+      <h2 id="display-title">Display settings</h2>
+      <button type="button" class="reset">Reset to default</button>
+      <p class="visually-hidden" role="status"></p>
+    </div>
+
+    <fieldset class="row" aria-describedby="display-text-about">
+      <legend class="visually-hidden">Text size</legend>
+      <div class="about">
+        <span class="name" aria-hidden="true">Text size</span>
+        <p id="display-text-about">Make all the words bigger.</p>
+      </div>
+      <div class="sizes">
+        {
+          sizes.map((s) => (
+            <label>
+              <input type="radio" name="display-text" value={s.value} aria-label={`${s.mark}, ${s.name}`} />
+              <span aria-hidden="true">{s.mark}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    {
+      switches.map((s) => (
+        <div class:list={["row", s.setting === "cursor" && "mouse-only"]}>
+          <div class="about">
+            <label class="name" for={`display-${s.setting}`}>
+              {s.label}
+            </label>
+            <p id={`display-${s.setting}-about`}>{s.text}</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="switch"
+            id={`display-${s.setting}`}
+            aria-describedby={`display-${s.setting}-about`}
+            data-setting={s.setting}
+            data-on={s.on}
+            data-off={s.off}
+          >
+            <span aria-hidden="true" />
+          </button>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { onDisplayChange, type SettingName } from "../scripts/display";
+
+  const menu = document.querySelector<HTMLElement>(".display-menu");
+  const toggle = menu?.querySelector<HTMLButtonElement>(".toggle");
+  const panel = menu?.querySelector<HTMLElement>(".panel");
+  if (menu && toggle && panel) {
+    const status = panel.querySelector<HTMLElement>("[role='status']");
+    const radios = [...panel.querySelectorAll<HTMLInputElement>("input[type='radio']")];
+    const switches = [...panel.querySelectorAll<HTMLButtonElement>("[role='switch']")];
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (status) {
+        status.textContent = "";
+      }
+    };
+    const showCurrent = () => {
+      for (const radio of radios) {
+        radio.checked = radio.value === window.displaySettings.get("text");
+      }
+      for (const button of switches) {
+        button.setAttribute("aria-checked", String(window.displaySettings.get(button.dataset.setting as SettingName) === button.dataset.on));
+      }
+    };
+
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    for (const radio of radios) {
+      radio.addEventListener("change", () => window.displaySettings.set("text", radio.value));
+    }
+    for (const button of switches) {
+      button.addEventListener("click", () => {
+        const isOn = button.getAttribute("aria-checked") === "true";
+        window.displaySettings.set(button.dataset.setting as SettingName, (isOn ? button.dataset.off : button.dataset.on) ?? "");
+      });
+    }
+    panel.querySelector(".reset")?.addEventListener("click", () => {
+      window.displaySettings.reset();
+      if (status) {
+        status.textContent = "Settings are back to default.";
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!panel.hidden && !menu.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    });
+    /* Tabbing past the last control closes the panel, so it never covers what has focus. */
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) {
+        setOpen(false);
+      }
+    });
+
+    showCurrent();
+    onDisplayChange(showCurrent);
+  }
+</script>
+
+<style>
+  .display-menu {
+    position: relative;
+    flex: none;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: var(--nav-control);
+    height: var(--nav-control);
+    padding: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--teal-700);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .toggle svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .toggle:hover,
+  .toggle[aria-expanded="true"] {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  :global(.over-hero:not(.scrolled)) .toggle {
+    color: var(--white);
+  }
+  .panel {
+    --focus: var(--purple-500);
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(26rem, 100vw - 32px);
+    max-height: calc(100vh - var(--nav-h) - 28px);
+    max-height: calc(100dvh - var(--nav-h) - 28px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-pop);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel :focus-visible {
+    outline-color: var(--focus);
+  }
+  .head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .reset {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--teal-700);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-3) 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .about {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+  .name {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .about p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .sizes {
+    display: flex;
+    gap: 6px;
+  }
+  .sizes label {
+    position: relative;
+    display: grid;
+    cursor: pointer;
+  }
+  /* The real radio fills its button, unseen, so taps, arrow keys and screen readers all meet a native input. */
+  .sizes input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .sizes label > span {
+    display: grid;
+    place-content: center;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--teal-700);
+    font-weight: 700;
+  }
+  .sizes input:checked + span {
+    border-color: var(--teal-700);
+    background: var(--teal-700);
+    color: var(--white);
+  }
+  .sizes input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* A 52 x 30 switch inside a 44px-high target. */
+  .switch {
+    position: relative;
+    flex: none;
+    width: 52px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset: 7px 0;
+    border: 2px solid var(--control-line);
+    border-radius: var(--radius-pill);
+    background: var(--control-line);
+    transition: background-color 0.2s ease;
+  }
+  .switch span {
+    position: absolute;
+    top: 11px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: translate 0.2s ease;
+  }
+  .switch[aria-checked="true"]::before {
+    border-color: var(--teal-700);
+    background: var(--teal-700);
+  }
+  .switch[aria-checked="true"] span {
+    translate: 22px 0;
+  }
+
+  /* The cursor setting does nothing without a mouse or trackpad. */
+  .mouse-only {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mouse-only {
+      display: flex;
+    }
+  }
+  /* Windows high contrast themes drop background colours, so mark the state with system colours. */
+  @media (forced-colors: active) {
+    .switch span {
+      background: ButtonText;
+    }
+    .switch[aria-checked="true"]::before,
+    .sizes input:checked + span {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .switch[aria-checked="true"] span {
+      forced-color-adjust: none;
+      background: HighlightText;
+    }
+  }
+  /* On phones the panel spans the screen, hung from the nav bar. */
+  @media (max-width: 480px) {
+    .display-menu {
+      position: static;
+    }
+    .panel {
+      top: 100%;
+      right: 16px;
+      left: 16px;
+      width: auto;
+    }
+  }
+</style>

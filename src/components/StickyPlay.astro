@@ -59,7 +59,7 @@ import PlayButton from "./PlayButton.astro";
 <style>
   .sticky-play {
     position: fixed;
-    z-index: 30;
+    z-index: 29; /* under the nav, so open menus sit on top */
     left: 0;
     right: 0;
     bottom: 0;
@@ -99,11 +99,6 @@ import PlayButton from "./PlayButton.astro";
   @media (max-width: 360px) {
     .sticky-play p span {
       display: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sticky-play {
-      transition: none;
     }
   }
 </style>

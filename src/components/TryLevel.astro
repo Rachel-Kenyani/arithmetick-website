@@ -352,19 +352,6 @@ const levelCount = levels.reduce((sum, g) => sum + g.levels.length, 0);
     gap: var(--space-4);
     margin-top: var(--space-2);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .board:not(.voice-on) .listen-play {
-      animation: none;
-    }
-    .done {
-      animation: none;
-    }
-    .feather,
-    .feather svg,
-    .dots span {
-      transition: none;
-    }
-  }
   @media (max-width: 900px) {
     .try-grid {
       grid-template-columns: 1fr;

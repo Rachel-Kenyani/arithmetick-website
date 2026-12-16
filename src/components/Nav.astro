@@ -1,4 +1,5 @@
 ---
+import DisplayMenu from "./DisplayMenu.astro";
 import PlayButton from "./PlayButton.astro";
 
 interface Props {
@@ -35,6 +36,7 @@ const links = [
       </ul>
     </nav>
     <PlayButton size="sm" class="cta" />
+    <DisplayMenu />
     <details class="menu">
       <summary aria-label="Menu">
         <span></span><span></span><span></span>
@@ -88,7 +90,6 @@ const links = [
 <style>
   /* Frosted glass: the page shows through, blurred, under a light tint. */
   .nav {
-    --nav-h: 72px;
     position: sticky;
     top: 0;
     z-index: 30;
@@ -110,14 +111,15 @@ const links = [
     }
   }
   .bar {
+    container-type: inline-size;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 1.25rem;
     min-height: var(--nav-h);
     transition: min-height 0.2s ease;
   }
   .scrolled .bar {
-    min-height: 60px;
+    min-height: var(--nav-h-scrolled);
   }
 
   /* Over the home hero: see-through until the page scrolls. The hero slides up underneath. */
@@ -152,13 +154,6 @@ const links = [
   .over-hero :focus-visible {
     outline-color: currentColor;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .nav,
-    .bar {
-      transition: none;
-    }
-  }
-
   /* Reading progress along the bottom edge, driven by the page scroll with no script.
      Browsers without scroll-driven animations simply don't show it. */
   .progress {
@@ -199,13 +194,13 @@ const links = [
   }
   .logo img {
     display: block;
-    width: 154px;
-    height: 32px;
+    width: 9.625rem;
+    height: auto;
   }
   .links {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 2rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -231,7 +226,7 @@ const links = [
     border-bottom-color: var(--purple-500);
   }
   .bar :global(.cta) {
-    margin-left: 24px;
+    margin-left: 1.25rem;
     flex: none;
   }
   .menu {
@@ -241,9 +236,9 @@ const links = [
   .menu summary {
     list-style: none;
     display: grid;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
+    gap: 0.3125rem;
+    width: var(--nav-control);
+    height: var(--nav-control);
     place-content: center;
     cursor: pointer;
     border-radius: 10px;
@@ -253,15 +248,15 @@ const links = [
   }
   .menu summary span {
     display: block;
-    width: 24px;
-    height: 3px;
+    width: 1.5rem;
+    height: 0.1875rem;
     border-radius: 3px;
     background: var(--ink);
   }
   .menu ul {
     position: absolute;
     right: 0;
-    top: 52px;
+    top: calc(100% + 8px);
     display: grid;
     gap: 14px;
     min-width: 220px;
@@ -280,13 +275,12 @@ const links = [
       gap: 10px;
     }
     .logo img {
-      width: 128px;
-      height: auto;
+      width: min(8rem, 40vw);
     }
   }
   @media (max-width: 359px) {
     .logo img {
-      width: 108px;
+      width: min(6.75rem, 40vw);
     }
   }
   @media (max-width: 900px) {
@@ -299,14 +293,21 @@ const links = [
     .bar :global(.cta) {
       display: none;
     }
-    .menu {
+    .bar :global(.display-menu) {
       margin-left: auto;
     }
+  }
+  /* The links fold into the menu when they run out of room. Everything in the
+     bar is in rem, so larger text folds them sooner. */
+  @container (max-width: 53.9rem) {
     nav {
       display: none;
     }
     .menu {
       display: block;
+    }
+    .bar :global(.cta) {
+      margin-left: auto;
     }
   }
 </style>

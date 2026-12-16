@@ -101,6 +101,11 @@
   /* Focus ring. Dark sections switch it to a light colour, so it always stands out. */
   --focus: var(--purple-500);
 
+  /* The sticky nav, before and after the page scrolls. In rem, so it grows with larger text. */
+  --nav-h: 5.5rem;
+  --nav-h-scrolled: 4.5rem;
+  --nav-control: max(44px, 2.25rem); /* small buttons and the nav's icon buttons share one height */
+
   /* Raised by the Text size setting (display-settings.css) */
   --text-scale: 1;
   color-scheme: light;
@@ -113,14 +118,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  scroll-padding-top: calc(var(--nav-h-scrolled) + 16px);
 }
 body {
   margin: 0;
@@ -194,6 +192,8 @@ p {
 @media (max-width: 900px) {
   :root {
     --pad-x: 24px;
+    --nav-h: 4.75rem;
+    --nav-h-scrolled: 4.25rem;
     --section-y: var(--space-16);
   }
 }
@@ -305,7 +305,7 @@ p {
   box-shadow: 0 2px 0 var(--sun-edge);
 }
 .btn-sm {
-  min-height: 44px;
+  min-height: var(--nav-control);
   padding: 8px 16px;
   font-size: 16px;
 }

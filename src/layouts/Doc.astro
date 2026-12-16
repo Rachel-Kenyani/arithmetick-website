@@ -98,7 +98,7 @@ const { title, description, intro, updated, toc, current } = Astro.props;
   }
   .toc {
     position: sticky;
-    top: 100px;
+    top: calc(var(--nav-h-scrolled) + 24px);
   }
   .toc-title {
     margin-bottom: 12px;

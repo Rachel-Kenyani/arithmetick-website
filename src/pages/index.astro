@@ -242,15 +242,16 @@ const moveAndPlay = [
 </Base>
 
 <script>
+  import { motionOn } from "../scripts/display";
+
   /* The kids-section numbers count up from zero the first time they come into view. */
   const counters = [...document.querySelectorAll<HTMLElement>("[data-count]")];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+  if (counters.length && "IntersectionObserver" in window) {
     const countUp = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
       const start = performance.now();
       const step = (now: number) => {
-        const t = Math.min((now - start) / 900, 1);
+        const t = motionOn() ? Math.min((now - start) / 900, 1) : 1;
         el.textContent = String(Math.round(target * (1 - (1 - t) ** 3)));
         if (t < 1) {
           requestAnimationFrame(step);
@@ -263,7 +264,9 @@ const moveAndPlay = [
         for (const entry of entries) {
           if (entry.isIntersecting) {
             observer.unobserve(entry.target);
-            countUp(entry.target as HTMLElement);
+            if (motionOn()) {
+              countUp(entry.target as HTMLElement);
+            }
           }
         }
       },
@@ -281,10 +284,10 @@ const moveAndPlay = [
     overflow: clip;
     background:
       linear-gradient(160deg, var(--purple-950) 0%, rgb(109 65 163 / 0) 80%),
-      linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%);
+      linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%) var(--purple-950);
     color: var(--white);
     /* The see-through nav sits on top of the hero, so make room for it. */
-    padding: calc(var(--section-y) + 72px) 0 var(--section-y);
+    padding: calc(var(--section-y) + var(--nav-h)) 0 var(--section-y);
   }
   .hero-pattern {
     position: absolute;

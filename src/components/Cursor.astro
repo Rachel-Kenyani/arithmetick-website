@@ -1,19 +1,19 @@
 ---
 /**
- * A branded cursor for mouse users: a teal arrow, and a soft ring that trails it and grows over
- * anything clickable. Links keep the normal pointer hand. Off for touch screens and for people
- * who reduce motion.
+ * A branded cursor for mouse users: a teal arrow, and a soft ring that trails it and grows over anything clickable. Links keep the normal pointer hand.
+ * The Standard cursor setting turns both off; the ring also goes away while motion is off.
  */
 ---
 
 <div class="cursor-ring" aria-hidden="true"></div>
 
 <script>
+  import { motionOn, onDisplayChange } from "../scripts/display";
+
   const ring = document.querySelector<HTMLElement>(".cursor-ring");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ring && finePointer && !reduceMotion) {
-    document.documentElement.classList.add("has-cursor-ring");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (ring) {
+    let frame = 0;
     let x = -100;
     let y = -100;
     let ringX = x;
@@ -22,29 +22,47 @@
       ringX += (x - ringX) * 0.2;
       ringY += (y - ringY) * 0.2;
       ring.style.translate = `${ringX}px ${ringY}px`;
-      requestAnimationFrame(follow);
+      frame = requestAnimationFrame(follow);
     };
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        x = event.clientX;
-        y = event.clientY;
-        const target = event.target as Element;
-        ring.classList.toggle("over-link", !!target.closest?.("a, button, summary, label, [role='button']"));
-        ring.classList.add("shown");
-      },
-      { passive: true },
-    );
-    document.addEventListener("pointerleave", () => ring.classList.remove("shown"));
-    window.addEventListener("pointerdown", () => ring.classList.add("pressed"));
-    window.addEventListener("pointerup", () => ring.classList.remove("pressed"));
-    requestAnimationFrame(follow);
+    const onMove = (event: PointerEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      const target = event.target as Element;
+      ring.classList.toggle("over-link", !!target.closest?.("a, button, summary, label, [role='button']"));
+      ring.classList.add("shown");
+    };
+    const hide = () => ring.classList.remove("shown");
+    const press = () => ring.classList.add("pressed");
+    const release = () => ring.classList.remove("pressed");
+
+    const update = () => {
+      const on = window.displaySettings.get("cursor") === "custom" && motionOn() && finePointer.matches;
+      if (on === frame > 0) {
+        return;
+      }
+      document.documentElement.classList.toggle("has-cursor-ring", on);
+      const listen = on ? window.addEventListener : window.removeEventListener;
+      listen("pointermove", onMove as EventListener, { passive: true } as AddEventListenerOptions);
+      listen("pointerdown", press);
+      listen("pointerup", release);
+      if (on) {
+        document.addEventListener("pointerleave", hide);
+        frame = requestAnimationFrame(follow);
+      } else {
+        document.removeEventListener("pointerleave", hide);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        hide();
+      }
+    };
+    update();
+    onDisplayChange(update);
   }
 </script>
 
 <style>
   @media (hover: hover) and (pointer: fine) {
-    :global(html) {
+    :global(html[data-cursor="custom"]) {
       cursor:
         url("/images/cursor.svg") 4 2,
         auto;

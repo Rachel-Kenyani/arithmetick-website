@@ -510,7 +510,7 @@ const skills = [
     .pinned {
       position: sticky;
       /* Centred in the space under the nav, so the phone is never cut off at the top. */
-      top: max(76px, calc(60px + (100vh - 60px - 580px) / 2));
+      top: max(calc(var(--nav-h-scrolled) + 16px), calc(var(--nav-h-scrolled) + (100vh - var(--nav-h-scrolled) - 580px) / 2));
       display: grid;
       justify-items: center;
       gap: var(--space-5);
@@ -611,7 +611,6 @@ const skills = [
     }
     .story .steps::after {
       color: var(--teal-600);
-      clip-path: inset(0 0 100% 0);
     }
     .story .step {
       position: relative;
@@ -650,36 +649,18 @@ const skills = [
       scale: 1.12;
     }
   }
-  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .story .steps::after {
-        animation-name: trail-fill;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: cover 25% cover 75%;
-      }
-    }
-  }
-  @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  @media (min-width: 900px) {
     .story .steps::after {
-      clip-path: none;
-    }
-  }
-  @supports not (animation-timeline: view()) {
-    .story .steps::after {
-      clip-path: none;
+      animation-name: trail-fill;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 75%;
     }
   }
   @keyframes trail-fill {
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-  @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-    .pinned-phone img,
-    .story .step-copy {
-      transition: none;
+    from {
+      clip-path: inset(0 0 100% 0);
     }
   }
 </style>

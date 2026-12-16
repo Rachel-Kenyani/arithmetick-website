@@ -1,7 +1,7 @@
 ---
 /**
  * A band of the triangle pattern with the eight skills in large type. As the page scrolls, the pattern
- * slides one way and the words the other. Pure CSS (scroll-driven animations); it simply sits still elsewhere.
+ * slides one way and the words the other. Pure CSS (scroll-driven animations); it wraps into a still, complete list when motion is off or unsupported.
  */
 const skills = ["Making 10", "Taking away", "Place value", "Adding on", "Counting in steps", "Equal groups", "Sharing equally", "Telling the time"];
 const line = [...skills, ...skills];
@@ -42,16 +42,21 @@ const line = [...skills, ...skills];
   }
   .words {
     display: flex;
-    gap: var(--space-6);
-    width: max-content;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
     margin: 0;
+    padding: 0 var(--space-4);
     /* Its own background, so contrast checkers can read the words that have slid off-screen. */
     background: var(--purple-950);
     font-size: clamp(1.75rem, calc(4vw * var(--text-scale)), 3rem);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+  }
+  /* The second copy of the list is only there to keep the moving line full. */
+  .word[aria-hidden] {
+    display: none;
   }
   .word {
     display: inline-flex;
@@ -64,24 +69,31 @@ const line = [...skills, ...skills];
   .word svg {
     color: var(--teal-500);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .strip,
-      .words {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-      .strip-top {
-        animation-name: slide-pattern-left;
-      }
-      .strip-bottom {
-        animation-name: slide-pattern-right;
-      }
-      .words {
-        animation-name: slide-words;
-      }
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion="on"]) .words {
+      flex-wrap: nowrap;
+      width: max-content;
+      padding: 0;
+      white-space: nowrap;
+    }
+    :global(html[data-motion="on"]) .word[aria-hidden] {
+      display: inline-flex;
+    }
+    .strip,
+    .words {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .strip-top {
+      animation-name: slide-pattern-left;
+    }
+    .strip-bottom {
+      animation-name: slide-pattern-right;
+    }
+    .words {
+      animation-name: slide-words;
     }
   }
   @keyframes slide-pattern-left {

@@ -325,7 +325,7 @@ const sources = [
     overflow: clip;
     background:
       linear-gradient(160deg, var(--purple-950) 0%, rgb(109 65 163 / 0) 80%),
-      linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%);
+      linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%) var(--purple-950);
     color: var(--white);
     --focus: var(--white);
   }
@@ -365,7 +365,7 @@ const sources = [
   @media (min-width: 900px) {
     .two-col > .section-head.left {
       position: sticky;
-      top: calc(60px + var(--space-10));
+      top: calc(var(--nav-h-scrolled) + var(--space-10));
     }
   }
   .section-head.left {

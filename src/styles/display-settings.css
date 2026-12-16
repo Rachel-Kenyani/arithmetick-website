@@ -1,0 +1,96 @@
+/*
+ * What each display setting does. The attributes on <html> are set by src/scripts/display-settings.js.
+ * These rules use !important where they must win over every component's own styles.
+ */
+
+/* Text size. Type is in rem, so it all grows from here; --text-scale keeps the fluid (vw) sizes in step. */
+html {
+  font-size: calc(100% * var(--text-scale));
+}
+html[data-text="large"] {
+  --text-scale: 1.25;
+}
+html[data-text="larger"] {
+  --text-scale: 1.4;
+}
+/* Narrow cards can't hold long words at the bigger sizes, so these grids fit fewer to a row. */
+html:is([data-text="large"], [data-text="larger"]) .tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important;
+}
+
+/* High contrast: darker text and lines on light surfaces, lighter ones on dark, and no patterns. */
+html[data-contrast="high"] {
+  --teal-800: #002b28;
+  --teal-700: #004a45;
+  --teal-600: #006a62;
+  --ink: #00332f;
+  --purple-900: #29183d;
+  --purple-700: #3b1a70;
+  --purple-600: #4a2382;
+  --purple-500: #4a2382;
+  --purple-200: #6d41a3;
+  --purple-100: #e6d6fb;
+  --mint-100: #dff8f4;
+  --muted: #1b1b1b;
+  --text: #000000;
+  --line: #4b5c59;
+  --lilac: #ffffff;
+  --muted-on-dark: #ffffff;
+  --line-on-dark: rgb(255 255 255 / 0.75);
+  --danger: #8c1610;
+  --sun-800: #4d3800;
+}
+html[data-contrast="high"] :is(.pattern, .strip) {
+  display: none;
+}
+html[data-contrast="high"] .tilt,
+html[data-contrast="high"] :is(.hero, .story-hero) {
+  background-image: none !important;
+}
+html[data-contrast="high"] .contact-card::before,
+html[data-contrast="high"] .contact-card::after {
+  display: none;
+}
+html[data-contrast="high"] .nav:is(.scrolled, :not(.over-hero)) {
+  background: var(--white) !important;
+}
+
+/* A light edge, so the dark button stands out on dark sections too. */
+html[data-contrast="high"] .btn-primary {
+  border-color: var(--white) !important;
+}
+
+/* Readable text: the site already uses one plain typeface, so this opens up the spacing. */
+html[data-font="readable"] body :not(svg *) {
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
+}
+html[data-font="readable"] :is(p, li, dt, dd, td, th, summary, figcaption, label, legend) {
+  line-height: 1.8 !important;
+}
+html[data-font="readable"] :is(h1, h2, h3) {
+  line-height: 1.35 !important;
+}
+
+html[data-links="underline"] a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+}
+
+/* Stop animations. Motion needs data-motion="on", so it also stays off if the settings script never ran.
+   Content that animates in is styled in its finished state, with keyframes holding only the start. */
+html[data-motion="on"] {
+  scroll-behavior: smooth;
+}
+html:not([data-motion="on"]) *,
+html:not([data-motion="on"]) *::before,
+html:not([data-motion="on"]) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html:not([data-motion="on"])::view-transition-group(*),
+html:not([data-motion="on"])::view-transition-old(*),
+html:not([data-motion="on"])::view-transition-new(*) {
+  animation: none !important;
+}
