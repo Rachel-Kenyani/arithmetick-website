@@ -31,6 +31,9 @@ export const CLOUDFLARE_ANALYTICS_TOKEN = "6e497d87cd4644d7b715df2e422ed457";
 /** The function the /beta form sends to. It saves the address and emails our inbox. */
 export const BETA_FUNCTION_URL = "https://flcjskfuxgyxoijwpuif.supabase.co/functions/v1/beta-signup";
 
+/** The Turnstile widget's public site key, shared with the app. Its secret key lives only in Supabase. */
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGPMe3_Z08l9esZk";
+
 /** The function the "Turn off reports" button sends to. It turns reports off only when its signed link checks out. */
 export const REPORTS_FUNCTION_URL = "https://flcjskfuxgyxoijwpuif.supabase.co/functions/v1/send-report";
 

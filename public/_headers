@@ -21,6 +21,11 @@
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
 
+# The beta form runs Turnstile too, so this page also allows Cloudflare's script and challenge frame.
+/beta
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com https://flcjskfuxgyxoijwpuif.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
 # The app's Turnstile page (see turnstile.js) loads Cloudflare's script and its challenge frame. Only this page allows them.
 /turnstile*
   ! Content-Security-Policy
