@@ -103,9 +103,13 @@ const siteSchema = [
     <Footer />
     {stickyPlay && <StickyPlay />}
     <script>
+      import { motionOn } from "../scripts/display";
+
+      /* Reveal each section once as the visitor first scrolls down to it. Anything already on screen, or above it,
+         is left alone. The tall top margin counts everything above the screen as reached, so jumping down the
+         page and scrolling back up never plays the effect. */
       const targets = "main > section:not(:first-of-type) :is(.section-head, .copy, .mock, .animals, article, .step, .move-card, .faq-group)";
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduce && !CSS.supports("animation-timeline: view()") && "IntersectionObserver" in window) {
+      if (motionOn() && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -115,10 +119,11 @@ const siteSchema = [
               }
             }
           },
-          { rootMargin: "0px 0px -10% 0px" },
+          { rootMargin: "1000000px 0px -10% 0px" },
         );
-        document.documentElement.classList.add("reveal-fallback");
-        for (const el of document.querySelectorAll(targets)) {
+        const below = [...document.querySelectorAll(targets)].filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
+        for (const el of below) {
+          el.classList.add("reveal-wait");
           observer.observe(el);
         }
       }
