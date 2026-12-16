@@ -100,6 +100,8 @@
 
   /* Focus ring. Dark sections switch it to a light colour, so it always stands out. */
   --focus: var(--purple-500);
+  /* Outline buttons. Dark sections set this to white. */
+  --on-surface: var(--ink);
 
   /* The sticky nav, before and after the page scrolls. In rem, so it grows with larger text. */
   --nav-h: 5.5rem;
@@ -255,11 +257,11 @@ p {
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  min-height: 52px;
-  padding: 12px 24px;
+  min-height: 46px;
+  padding: 10px 20px;
   border-radius: var(--radius-sm);
   font: inherit;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -284,13 +286,14 @@ p {
 .btn-primary:active {
   box-shadow: 0 2px 0 var(--teal-800);
 }
+/* Takes its colour from the section: dark green on light ones, white where --on-surface is set to white. */
 .btn-outline {
-  background: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--on-surface);
+  border: 2px solid currentColor;
 }
 .btn-outline:hover {
-  background: var(--mint-50);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 .btn-sun {
   background: var(--sun);
@@ -307,7 +310,7 @@ p {
 .btn-sm {
   min-height: var(--nav-control);
   padding: 8px 16px;
-  font-size: 16px;
+  font-size: 0.9375rem;
 }
 
 /* Pill tag (grade labels, status) */

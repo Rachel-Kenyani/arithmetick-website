@@ -83,11 +83,11 @@ const moveAndPlay = [
           they can read.
         </p>
         <div class="actions">
-          <PlayButton />
-          <a class="btn btn-outline" href={hasTour ? "#tour" : "/how-it-works"}>
+          <a class="btn btn-primary" href={hasTour ? "#tour" : "/how-it-works"}>
             <img src={F + "play-circle.svg"} width="24" height="24" alt="" />
             {hasTour ? "Watch the tour" : "See how it works"}
           </a>
+          <PlayButton />
         </div>
       </div>
       <div class="hero-art" aria-label="Screens from the ArithmeTick app">
@@ -286,6 +286,8 @@ const moveAndPlay = [
       linear-gradient(160deg, var(--purple-950) 0%, rgb(109 65 163 / 0) 80%),
       linear-gradient(160deg, var(--purple-600) 0%, var(--purple-950) 80%) var(--purple-950);
     color: var(--white);
+    --focus: var(--white);
+    --on-surface: var(--white);
     /* The see-through nav sits on top of the hero, so make room for it. */
     padding: calc(var(--section-y) + var(--nav-h)) 0 var(--section-y);
   }
@@ -302,31 +304,15 @@ const moveAndPlay = [
   }
 
   .hero .lede {
-    color: #e4d6f7;
+    color: var(--lilac);
   }
-  .hero :focus-visible {
-    outline-color: var(--white);
-  }
-  .hero .actions :global(.btn-outline) {
-    background: transparent;
-    color: var(--white);
-    border-color: var(--white);
-  }
-  .hero .actions :global(.btn-outline:hover) {
-    background: rgba(255, 255, 255, 0.12);
-  }
-  .hero .actions :global(.btn-outline img) {
-    filter: brightness(0) invert(1);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      .hero-art .phone.front {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 0 90vh;
-        animation-name: drift-front;
-      }
+  @supports (animation-timeline: scroll()) {
+    .hero-art .phone.front {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+      animation-name: drift-front;
     }
   }
   @keyframes drift-front {
@@ -357,7 +343,11 @@ const moveAndPlay = [
   .actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 16px;
+  }
+  .actions .btn-primary img {
+    filter: brightness(0) invert(1);
   }
   .actions :global(.btn) {
     flex: 0 1 auto;
